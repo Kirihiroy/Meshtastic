@@ -10,7 +10,6 @@ protobuf {
     generateProtoTasks {
         all().forEach { task ->
             task.builtins {
-                // Kotlin DSL: create builtin "java" and set lite
                 create("java") {
                     option("lite")
                 }
@@ -59,7 +58,6 @@ android {
 }
 
 dependencies {
-    // Существующие зависимости
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
@@ -80,10 +78,8 @@ dependencies {
     // Protobuf (lite для Android)
     implementation("com.google.protobuf:protobuf-javalite:3.25.1")
 
-    // Карты (выбери один вариант)
+    // MapLibre
     implementation("org.maplibre.gl:android-sdk:10.2.0")
-    // ИЛИ
-    // implementation("org.osmdroid:osmdroid-android:6.1.17")
 
     // UI списков
     implementation("androidx.recyclerview:recyclerview:1.3.2")
